@@ -82,3 +82,20 @@ html[lang="en"] .maizuru-article h1{line-height:1.3}
  .editorial-home #latest[id]{scroll-margin-top:130px}
  .film-archive-group{scroll-margin-top:130px}
 }
+
+/* 2026-12-18 — Refined English headline typography; Japanese text remains unchanged. */
+:root{--sh-heading-en:Georgia,'Times New Roman',serif}
+html:lang(en) body :is(h1,h2,h3):not(.editorial-section-head h2){
+ font-family:var(--sh-heading-en)!important;
+ font-weight:400!important;
+ letter-spacing:.005em!important;
+}
+/* English section titles on both JA and EN pages. No Japanese text is targeted. */
+.editorial-home .editorial-section-head h2{
+ font-family:var(--sh-heading-en)!important;
+ font-weight:400;
+ letter-spacing:.14em;
+}
+html:lang(en) .editorial-home .kitagawa-statement-grid h1,
+html:lang(en) .editorial-directory .page-intro h1,
+html:lang(en) .about-hero h1{line-height:1.3}
