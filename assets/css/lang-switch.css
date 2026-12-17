@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap');
 
 /* JP/EN language switch. Adds no new brand colors or decorative effects. */
 .lang-switch{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font:600 11px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.08em;white-space:nowrap}
@@ -81,4 +82,35 @@ html[lang="en"] .maizuru-article h1{line-height:1.3}
  .lang-switch>a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:28px;min-width:24px;justify-content:center}
  .editorial-home #latest[id]{scroll-margin-top:130px}
  .film-archive-group{scroll-margin-top:130px}
+}
+
+/* 2026-12-18 — Editorial headline typography. Draft; content and layout unchanged. */
+:root{
+ --sh-heading-ja:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif;
+ --sh-heading-en:Georgia,'Times New Roman',serif;
+}
+/* Preserve navigation, section index labels and body typography. */
+html:lang(ja) body :is(h1,h2,h3):not(.editorial-section-head h2){
+ font-family:var(--sh-heading-ja)!important;
+ font-weight:500!important;
+ letter-spacing:.035em!important;
+}
+html:lang(en) body :is(h1,h2,h3):not(.editorial-section-head h2){
+ font-family:var(--sh-heading-en)!important;
+ font-weight:400!important;
+ letter-spacing:.005em!important;
+}
+html:lang(ja) .editorial-section-head h2,
+html:lang(en) .editorial-section-head h2{font-weight:500;letter-spacing:.14em}
+html:lang(ja) .editorial-home .kitagawa-statement-grid h1,
+html:lang(ja) .editorial-directory .page-intro h1,
+html:lang(ja) .about-hero h1{line-height:1.53}
+html:lang(en) .editorial-home .kitagawa-statement-grid h1,
+html:lang(en) .editorial-directory .page-intro h1,
+html:lang(en) .about-hero h1{line-height:1.3}
+@media(max-width:720px){
+ html:lang(ja) .editorial-home .kitagawa-statement-grid h1{font-size:clamp(27px,7.6vw,36px);line-height:1.62;word-break:normal}
+ html:lang(ja) .editorial-directory .page-intro h1{font-size:clamp(27px,7.5vw,35px);line-height:1.57}
+ html:lang(ja) .about-hero h1{font-size:clamp(31px,8.3vw,39px);line-height:1.62}
+ html:lang(ja) .article-header h1,html:lang(ja) .maizuru-article h1{line-height:1.6}
 }
