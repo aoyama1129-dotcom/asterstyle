@@ -113,3 +113,27 @@
  .home-lead-copy .home-lead-primary,.home-lead-copy .home-lead-secondary{font-size:13px}
  .home-lead-copy .home-lead-primary{min-width:100px;padding:8px 12px}
 }
+
+/* ASTER STYLE — shared collection and discovery actions. */
+/* Collection links go to a new page (right chevron); play, filters and inline citations retain their own affordances. */
+main .brand-more-row{display:flex;justify-content:center;align-items:center;margin:clamp(18px,2.7vw,32px) 0 0;padding:0;box-sizing:border-box}
+main .brand-more-button{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:center;gap:10px;width:min(100%,320px);min-height:48px;padding:10px 17px;box-sizing:border-box;border:1px solid #77746d;border-radius:999px;background:#191918;color:#f4f1ea;text-decoration:none;text-align:center;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.035em;line-height:1.5;transition:background-color .18s,color .18s,border-color .18s}
+main .brand-more-label{grid-column:2;overflow-wrap:anywhere}
+main .brand-more-button::after{content:"";grid-column:3;justify-self:center;width:8px;height:8px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+main .brand-more-button:focus-visible{outline:2px solid #8e7954;outline-offset:4px}
+main .brand-more-button--compact{display:inline-grid;width:auto;min-width:150px;max-width:100%;grid-template-columns:14px minmax(0,1fr) 14px;padding-inline:12px;gap:8px;font-size:14px}
+main .brand-more-row--start{justify-content:flex-start;margin-top:0}
+main .editorial-event-more{flex-wrap:wrap;align-items:center}
+@media(hover:hover) and (pointer:fine){
+ main .brand-more-button:hover{background:#f4f1ea;color:#101010;border-color:#77746d}
+ .editorial-home .brand-more-button:hover{border-color:#f4f1ea}
+}
+main .brand-more-button:active{background:#34332f;color:#f4f1ea;border-color:#d8d4c9}
+@media(max-width:720px){
+ main .brand-more-row{margin-top:18px}
+ main .brand-more-row--start{margin-top:0}
+ main .brand-more-button{width:min(100%,300px);min-height:48px;font-size:14px}
+ main .brand-more-button--compact{width:auto;min-width:144px}
+ main .editorial-event-more{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){main .brand-more-button{transition:none}}
