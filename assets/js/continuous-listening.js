@@ -49,7 +49,8 @@ async function navigate(raw,push){if(busy)return;busy=true;const u=new URL(raw,l
  switchCSS(pending.items);show();refresh();initIncoming();scroll(u);
  }catch(e){console.warn("Continuous listening: ordinary navigation fallback",e);if(pending)for(const x of pending.items)x.el.remove();location.assign(u.href);}finally{busy=false;queueScrollDock();}}
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!active||(!active.playing&&!retained))return;const a=e.target instanceof Element?e.target.closest("a[href]"):null;if(!a||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;const u=new URL(a.href,location.href);if(!allowed(u)||key(u.href)===key(location.href))return;e.preventDefault();if(!busy)navigate(u.href,true);});
-window.addEventListener("popstate",()=>{if(active&&(active.playing||retained)&&allowed(new URL(location.href)))navigate(location.href,false);else location.reload();});
+window.addEventListener("popstate",()=>{if(key(location.href)===key(currentURL)){currentURL=location.href;queueScrollDock();return;}if(active&&(active.playing||retained)&&allowed(new URL(location.href)))navigate(location.href,false);else location.reload();});
+window.addEventListener("hashchange",()=>{if(key(location.href)===key(currentURL))currentURL=location.href;queueScrollDock();});
 bindPosters();
 new MutationObserver(bind).observe(document.body,{childList:true,subtree:true});if(typeof window.Stream==="function")bind();else{const s=document.createElement("script");s.src=SDK;s.async=true;s.onload=bind;document.head.append(s);}
 })();
