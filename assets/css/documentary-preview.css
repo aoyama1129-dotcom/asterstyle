@@ -1,0 +1,42 @@
+/* Alternative homepage preview: a documentary cover and two sequential editorial scenes. */
+.editorial-home .documentary-intro{background:#101010;color:#f4f1ea;padding:clamp(26px,4.3vw,64px) 0 0;margin:0}
+.documentary-intro .documentary-heading{font-family:var(--serif,serif);font-size:clamp(35px,4.4vw,64px);font-weight:500;letter-spacing:.025em;line-height:1.36;text-align:center;padding:0 20px;margin:0 auto clamp(25px,3.4vw,46px);color:#f4f1ea}
+.documentary-heading span{display:inline-block}
+.documentary-cover{width:min(100%,1440px);margin:0 auto}
+.documentary-cover-link{display:block;color:#f4f1ea!important;text-decoration:none!important}
+.documentary-cover-image{display:block;width:100%;height:clamp(360px,62vh,650px);object-fit:cover;object-position:50% 49%;background:#222}
+.documentary-cover-caption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(20px,3vw,40px);min-height:64px;border-bottom:1px solid #393631;font-size:14px;line-height:1.5;box-sizing:border-box}
+.documentary-caption-place{color:#d5d0c6;letter-spacing:.04em}
+.documentary-cta{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-size:15px;color:#f4f1ea;font-weight:500;min-height:44px}
+.documentary-cta::after{content:"→";font-size:20px;font-weight:400;line-height:1}
+.documentary-scenes{width:min(100%,1440px);margin:0 auto;padding:clamp(32px,6vw,84px) clamp(18px,4.5vw,64px) clamp(25px,4.5vw,60px);box-sizing:border-box}
+.documentary-scene{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);text-decoration:none!important;color:#f4f1ea!important;padding:0 0 clamp(36px,6vw,80px);margin:0 0 clamp(36px,6vw,80px);border-bottom:1px solid #393631}
+.documentary-scene:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.documentary-scene-photo{margin:0;overflow:hidden;background:#222}
+.documentary-scene-photo img{width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;display:block;object-position:50% 50%}
+.documentary-scene-create{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.documentary-scene-create .documentary-scene-photo{grid-column:2;grid-row:1}
+.documentary-scene-create .documentary-scene-copy{grid-column:1;grid-row:1}
+.documentary-scene-create .documentary-scene-photo img{object-position:58% 50%}
+.documentary-scene-copy{min-width:0}
+.documentary-scene-copy h2{font-family:var(--serif,serif);font-weight:500;font-size:clamp(28px,3.4vw,47px);line-height:1.45;letter-spacing:.02em;margin:0 0 14px;color:#f4f1ea}
+.documentary-scene-copy .documentary-caption-place{font-size:14px;margin:0 0 8px}
+.documentary-intro a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.documentary-intro a:hover .documentary-cta{text-decoration:underline;text-underline-offset:5px}}
+@media(max-width:760px){
+ .editorial-home .documentary-intro{padding:30px 0 0}
+ .documentary-intro .documentary-heading{font-size:clamp(30px,7.7vw,41px);line-height:1.4;margin-bottom:26px;padding:0 16px}
+ .documentary-cover-image{height:clamp(260px,49vh,455px);height:clamp(260px,49svh,455px);object-position:34% 48%}
+ .documentary-cover-caption{padding:5px 17px;gap:8px;min-height:60px;flex-wrap:wrap}
+ .documentary-caption-place{font-size:12px}
+ .documentary-cta{font-size:13px;gap:7px}
+ .documentary-cta::after{font-size:18px}
+ .documentary-scenes{padding:30px 0 35px}
+ .documentary-scene,.documentary-scene-create{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-bottom:30px;padding-bottom:26px}
+ .documentary-scene-photo img{aspect-ratio:1.45}
+ .documentary-scene-copy{padding:19px 20px 0}
+ .documentary-scene-copy h2{font-size:clamp(27px,7vw,36px);line-height:1.4;margin:0 0 3px}
+ .documentary-scene-copy .documentary-caption-place{font-size:12px;margin-bottom:4px}
+}
+@media(max-width:350px){.documentary-cover-caption{padding-inline:12px}.documentary-scene-copy{padding-inline:15px}.documentary-intro .documentary-heading{font-size:28px}}
+@media(max-height:500px) and (orientation:landscape){.documentary-cover-image{height:300px}.documentary-intro .documentary-heading{font-size:32px}}
