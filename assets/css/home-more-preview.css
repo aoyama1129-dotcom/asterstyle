@@ -1,0 +1,10 @@
+/* Homepage control study: one quiet treatment for collection-level navigation. */
+.editorial-home .home-more-row{display:flex;justify-content:center;align-items:center;margin:clamp(18px,2.7vw,32px) 0 0;padding:0;box-sizing:border-box}
+.editorial-home .home-more-button{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;align-items:center;gap:10px;width:min(100%,320px);min-height:48px;padding:10px 17px;box-sizing:border-box;border:1px solid #77746d;border-radius:999px;background:#191918;color:#f4f1ea;text-decoration:none;text-align:center;font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.035em;line-height:1.5;transition:background-color .18s,color .18s,border-color .18s}
+.editorial-home .home-more-label{grid-column:2}
+.editorial-home .home-more-button::after{content:"";grid-column:3;justify-self:center;width:8px;height:8px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+.editorial-home .home-more-button:focus-visible{outline:2px solid #f4f1ea;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.editorial-home .home-more-button:hover{background:#f4f1ea;color:#101010;border-color:#f4f1ea}}
+.editorial-home .home-more-button:active{background:#34332f;border-color:#d8d4c9}
+@media(max-width:720px){.editorial-home .home-more-row{margin-top:18px}.editorial-home .home-more-button{width:min(100%,300px);min-height:48px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.editorial-home .home-more-button{transition:none}}
