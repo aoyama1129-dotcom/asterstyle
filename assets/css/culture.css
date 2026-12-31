@@ -1,0 +1,37 @@
+/* Food culture: purpose, collaborative projects and five-part navigation. */
+.editorial-home .culture-intro{background:#101010;color:#f4f1ea;padding:40px 0 36px}
+.editorial-home .culture-intro .kitagawa-statement-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.editorial-home .culture-intro h1{color:#f4f1ea;margin:0;font-size:clamp(30px,4.5vw,58px);line-height:1.45;letter-spacing:.025em}
+.editorial-home .culture-intro .kitagawa-statement-aside{padding:0}
+.editorial-home .culture-intro .kitagawa-statement-aside p{color:#ccc8c0;font-size:14px;line-height:2;margin:0 0 12px}
+.editorial-home .culture-intro .text-link{color:#f4f1ea;border-color:#9a9385}
+.culture-feature{border-top:1px solid #e5e5e5}
+.culture-feature-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:42px;color:inherit}
+.culture-feature-card>img{width:100%;aspect-ratio:1.65;object-fit:cover}
+.culture-feature-card h3{font-size:clamp(22px,3vw,34px);line-height:1.5;margin:9px 0 12px}
+.culture-feature-card p{font-size:15px;line-height:1.9;color:#555;margin-bottom:14px}
+.culture-feature-link{font-size:13px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
+.culture-feature-card:hover .culture-feature-link{text-decoration:underline}
+.culture-projects .culture-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start;margin:32px 0 70px}
+.culture-project>img{width:100%;aspect-ratio:1.1;object-fit:cover}
+.culture-project-copy h2{font-size:clamp(26px,4vw,46px);line-height:1.25;margin:10px 0}
+.culture-project-copy h3{font-size:clamp(18px,2.4vw,25px);line-height:1.5;margin-bottom:15px}
+.culture-project-copy p{line-height:2;color:#555;margin-bottom:20px}
+.culture-related{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:28px;font-size:13px}
+.culture-related a{border-bottom:1px solid #aaa;padding-bottom:2px}
+.culture-linkgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.culture-linkgrid a{padding:22px;min-height:112px}
+@media(min-width:781px) and (max-width:1000px){.header-inner>.nav,.site-top>.story-nav{gap:12px}.header-inner>.nav a,.site-top>.story-nav a{letter-spacing:.02em;font-size:11px}}
+@media(max-width:780px){
+ .editorial-home .culture-intro{padding:29px 0 24px}
+ .editorial-home .culture-intro .kitagawa-statement-grid{grid-template-columns:1fr;gap:14px}
+ .editorial-home .culture-intro h1{font-size:clamp(28px,7.6vw,44px)}
+ .culture-feature-card,.culture-projects .culture-project{grid-template-columns:1fr;gap:18px}
+ .culture-projects .culture-project{margin:24px 0 42px}
+ .culture-feature-card>img,.culture-project>img{aspect-ratio:1.6}
+ .culture-linkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .culture-linkgrid a{font-size:17px;padding:14px;min-height:88px}
+ .header-inner>.nav,.site-top>.story-nav{gap:3px;justify-content:space-between}
+ .header-inner>.nav a,.site-top>.story-nav a{font-size:10px;padding:4px 2px;letter-spacing:.015em}
+}
+@media(max-width:350px){.header-inner>.nav a,.site-top>.story-nav a{font-size:9px;padding:4px 1px;letter-spacing:0}.culture-linkgrid{grid-template-columns:1fr}}
