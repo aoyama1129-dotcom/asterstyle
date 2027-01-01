@@ -138,9 +138,9 @@ main .brand-more-button:active{background:#34332f;color:#f4f1ea;border-color:#d8
 }
 @media(prefers-reduced-motion:reduce){main .brand-more-button{transition:none}}
 
-/* ABOUT — a quiet, text-only point of contact. */
-.about-links .about-contact{margin:30px 0 0;text-align:center}
-.about-links .about-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#595650;font-size:13px;font-weight:400;line-height:1.5;letter-spacing:.015em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
-.about-links .about-contact a:hover{color:#161616}
-.about-links .about-contact a:focus-visible{outline:2px solid #8e7954;outline-offset:3px}
-@media(max-width:720px){.about-links .about-contact{margin-top:23px}}
+/* Discreet contact, directly beneath the publishing organisation. */
+.footer-nav .footer-contact,.ending .footer-contact{display:inline-flex;align-items:center;min-height:44px;color:#b9bcb5;font-size:12px;line-height:1.5;font-weight:400;letter-spacing:.015em;text-decoration:none;overflow-wrap:anywhere}
+.footer-nav .footer-contact{margin-top:-7px}
+.ending .footer-contact{display:flex;justify-content:center;width:fit-content;max-width:100%;margin:20px auto 0}
+.footer-nav .footer-contact:hover,.ending .footer-contact:hover{color:#f4f1ea;text-decoration:underline;text-underline-offset:3px}
+.footer-nav .footer-contact:focus-visible,.ending .footer-contact:focus-visible{outline:2px solid #f4f1ea;outline-offset:3px}
