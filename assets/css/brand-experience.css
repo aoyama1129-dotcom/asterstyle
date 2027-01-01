@@ -137,3 +137,10 @@ main .brand-more-button:active{background:#34332f;color:#f4f1ea;border-color:#d8
  main .editorial-event-more{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){main .brand-more-button{transition:none}}
+
+/* ABOUT — a quiet, text-only point of contact. */
+.about-links .about-contact{margin:30px 0 0;text-align:center}
+.about-links .about-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#595650;font-size:13px;font-weight:400;line-height:1.5;letter-spacing:.015em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.about-links .about-contact a:hover{color:#161616}
+.about-links .about-contact a:focus-visible{outline:2px solid #8e7954;outline-offset:3px}
+@media(max-width:720px){.about-links .about-contact{margin-top:23px}}
