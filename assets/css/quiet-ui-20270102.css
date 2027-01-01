@@ -1,0 +1,106 @@
+/* A single quiet editorial system. Layout and film sources are deliberately unchanged. */
+:root{--quiet-ink:#202320;--quiet-muted:#686c65;--quiet-rule:#e0e1dc;--quiet-dark:#111211}
+.quiet-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Same discovery action everywhere; no extra borders/arrows/competing buttons. */
+main .brand-more-button,main .home-lead-copy .home-lead-secondary,.as-pair-actions>a,.home-film-links .quiet-entry{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:0;
+ width:auto;min-width:126px;max-width:100%;min-height:44px;padding:8px 22px;
+ border:1px solid #a2a59d;border-radius:99px;background:transparent;
+ color:inherit;font-family:inherit;font-weight:500;font-size:14px;line-height:1.45;letter-spacing:.015em;text-decoration:none!important;
+ text-align:center;box-sizing:border-box;
+}
+main .brand-more-button{color:var(--quiet-ink);background:#fff;min-width:150px}
+.editorial-home .brand-purpose ~ section:not(.section) .brand-more-button{color:inherit}
+main .home-lead-copy .home-lead-secondary{color:#f6f4ef;border-color:#a29f96}
+main .brand-more-button::after,.as-pair-link::before,.as-explicit-pair::before{content:none!important}
+main .brand-more-row{margin-top:20px}
+main .brand-more-button:hover,.as-pair-actions>a:hover,.quiet-entry:hover{background:#eaece6;color:#171916;border-color:#a2a59d}
+main .home-lead-copy .home-lead-secondary:hover{background:#f6f4ef;color:#141414}
+main .brand-more-button:focus-visible,.quiet-entry:focus-visible,.as-pair-actions>a:focus-visible,.quiet-footer a:focus-visible,.guide-lines a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.as-pair-actions{justify-content:flex-start;margin:12px 0 22px!important}
+.as-pair-actions>a{flex:0 0 auto;font-size:13px;white-space:normal;color:var(--quiet-ink)}
+.home-film-links .quiet-entry{font-size:13px}
+.home-film-links .as-film-pair-link{display:none!important}
+@media(max-width:700px){
+ .home-film-links.quiet-film-paired>a:not(.as-film-pair-link){display:none!important}
+ .home-film-links.quiet-film-paired .as-film-pair-link{display:inline-flex!important;text-decoration:none!important;border:1px solid #a2a59d;font-size:13px;min-height:44px;padding:8px 20px}
+ .editorial-home .home-lead-copy .home-lead-actions{gap:0}
+}
+/* Tags are information, not artificial chips that look like buttons. */
+.tag-row{gap:10px 14px;margin-top:16px;align-items:center}
+.tag-row .tag{display:inline-block;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font-family:inherit;font-weight:400;font-size:13px;line-height:1.7;color:#646a62}
+.tag-row .tag::before{content:"#";margin-right:2px;color:#777c74}
+.sh-related-label,.sh-related-arrow{display:none!important}
+/* The related record itself is the navigation. */
+.sh-related{width:min(100% - 40px,1100px);margin:40px auto 50px;padding:26px 0 0;border-top:1px solid var(--quiet-rule);color:var(--quiet-ink)}
+.sh-related h2{font-size:clamp(20px,2.5vw,27px);font-weight:500;line-height:1.45;letter-spacing:.02em;margin:0 0 20px}
+.sh-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:24px;align-items:start}
+.sh-related-card{display:block!important;padding:0!important;border:0!important;min-width:0;box-shadow:none!important;background:transparent}
+.sh-related-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin:0 0 9px!important;border-radius:3px}
+.sh-related-card .sh-related-kind{font:400 12px/1.6 system-ui,sans-serif;letter-spacing:.01em;color:var(--quiet-muted)}
+.sh-related-card strong{font-size:clamp(15px,2vw,20px);line-height:1.5;margin:4px 0 0;font-weight:500;overflow-wrap:anywhere;text-decoration:none!important}
+.sh-related-card small{font-size:12px;color:var(--quiet-muted);line-height:1.5;margin-top:3px}
+.sh-related-card:hover img{filter:brightness(.94)}
+@media(max-width:720px){
+ .sh-related{width:100%;padding:24px 22px 0;margin:32px auto 38px}
+ .sh-related h2{margin:0 0 16px;font-size:21px}
+ .sh-related-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;gap:15px;margin-left:-22px;margin-right:-22px;padding:0 22px 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:22px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b8bbb4 transparent}
+ .sh-related-card{scroll-snap-align:start}
+ .sh-related-card strong{font-size:16px}
+ .sh-related-grid:has(>.sh-related-card:only-child){grid-auto-columns:100%}
+}
+/* Metadata remains complete but does not become a table. */
+.editorial-byline:has(.quiet-credits),.full-article-byline:has(.quiet-credits){display:block!important;border:0!important;margin-top:22px;padding:0!important}
+.editorial-byline .quiet-facts,.full-article-byline .quiet-facts,.editorial-byline .quiet-credits,.full-article-byline .quiet-credits{font-size:13px!important;color:var(--quiet-muted)!important;font-weight:400!important;line-height:1.65!important;letter-spacing:.015em!important;margin:0 0 5px!important}
+.quiet-article-end{font-size:clamp(18px,2vw,24px);font-weight:500;line-height:1.7;letter-spacing:.015em;text-wrap:balance;max-width:740px;margin:30px auto 35px;padding:0 22px;color:var(--quiet-ink)}
+.maizuru-prologue-link{display:inline-flex;align-items:center;min-height:44px;border:0!important;font-weight:500;font-size:14px;line-height:1.6;text-decoration:underline;text-underline-offset:4px}
+.maizuru-article-guide,.watch-read-layout[data-watch-split] .maizuru-article-guide{padding:4px 23px 24px!important}
+.maizuru-article-guide-inner{border:0!important}
+.maizuru-article-guide .guide-lines,.watch-read-layout[data-watch-split] .guide-lines{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:0!important}
+.maizuru-article-guide .guide-lines a,.watch-read-layout[data-watch-split] .guide-lines a{display:inline-flex!important;align-items:center;min-height:44px;color:var(--quiet-muted);border:0!important;padding:4px 0!important}
+.maizuru-article-guide .guide-lines a span:not(.quiet-sr){font-family:inherit;font-weight:400;font-size:14px;line-height:1.6;letter-spacing:0;color:var(--quiet-muted)}
+.maizuru-article-guide .guide-lines a:hover{color:var(--quiet-ink);text-decoration:underline;text-underline-offset:3px}
+/* A 44px thumbnail-and-lines control replaces the explanation-heavy pin label. */
+.watch-read .watch-read-copy{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;padding:5px 12px;gap:8px;min-height:50px}
+.watch-read .watch-read-title{display:flex;flex:1;gap:2px 8px;min-width:0}
+.watch-read .watch-read-meta{font-size:12px!important;font-weight:400;letter-spacing:0!important;color:#b5b6ae}
+.watch-read .watch-read-copy h2{font-size:13px!important;font-weight:500}
+.watch-read .watch-read-actions{flex:0 0 auto;gap:4px;flex-wrap:nowrap}
+.watch-read .watch-read-actions a{font-size:12px!important;font-weight:400;padding:0 6px;min-height:44px;text-decoration:none!important}
+.watch-read .watch-read-actions .watch-pin-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0!important;border:0!important;border-radius:50%;font-size:0!important;color:#f6f4ef;background:transparent}
+.watch-read .watch-read-actions .watch-pin-toggle[hidden]{display:none!important}
+.watch-pin-toggle::before{content:"";display:block;width:20px;height:15px;border:1.4px solid currentColor;border-radius:2px;position:absolute;top:14px;left:12px}
+.watch-pin-toggle::after{content:"";position:absolute;width:12px;height:1px;background:currentColor;top:25px;left:16px;box-shadow:0 -3px 0 currentColor}
+.watch-pin-toggle[aria-pressed="true"]{background:#edeee9!important;color:#141414!important}
+.watch-read[data-watch-pinned] .watch-read-copy{min-height:44px}
+/* Consistent unobtrusive footer; no duplicated related navigation or marketing description. */
+.quiet-footer{background:#111211;color:#f2f0eb;text-align:left;padding:34px 24px 20px;line-height:1.5}
+.quiet-footer-inner{max-width:1100px;margin:0 auto}
+.quiet-footer-brand{display:inline-block;color:inherit!important;text-decoration:none!important;font-size:19px;letter-spacing:.035em;font-weight:500;line-height:1.5;margin:0 0 18px}
+.quiet-footer nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.quiet-footer nav a{display:inline-flex;align-items:center;min-height:40px;color:#e7e5df!important;font-size:13px;font-weight:400;text-decoration:none!important}
+.quiet-footer nav a:hover{color:white!important;text-decoration:underline!important;text-underline-offset:3px}
+.quiet-footer-contact{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:#c5c7bf!important;text-decoration:none!important}
+.quiet-footer-end{border-top:1px solid #353833;padding-top:15px;margin-top:12px;color:#a3a69e;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){
+ .quiet-footer{padding:27px 22px 18px}
+ .quiet-footer-brand{font-size:18px;margin-bottom:12px}
+ .quiet-footer nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+ .quiet-footer nav a{font-size:13px;min-height:44px}
+ .quiet-footer-end{font-size:11px}
+ .quiet-footer-contact{font-size:12px}
+}
+/* Reader pane uses the same cards, metadata and labels. */
+#as-sheet-content .as-pane .sh-related{width:100%;padding:24px 0 0;margin:28px 0 32px}
+#as-sheet-content .as-pane .sh-related-grid{margin-inline:0;padding-inline:0;scroll-padding-inline:0}
+#as-sheet-content .as-pane .sh-related-card img{width:100%!important}
+/* One visible language in menus; keep the JP/EN switch. */
+html[lang="ja"] .brand-shell :is(.nav,.story-nav,.brand-panel-links,.about-nav-link) a:has(.nav-ja)>.nav-label,
+html[lang="ja"] .brand-shell .about-nav-link:has(.nav-ja)>.nav-label{display:none!important}
+html[lang="ja"] .brand-shell :is(.nav,.story-nav) a .nav-ja{font-size:13px;letter-spacing:.02em}
+html[lang="ja"] .brand-shell .brand-panel-links a .nav-ja{font-weight:400}
+#floatingFilmStop:not([hidden]){display:flex;width:46px;height:46px;min-width:46px;min-height:46px;justify-content:center;align-items:center;gap:0;padding:0;border-radius:50%;font-size:0!important}
+/* Avoid isolated Japanese punctuation/syllables on narrow editorial headings. */
+@media(max-width:720px){
+ html[lang="ja"] :is(.editorial-story-card h3,.home-lead-copy h2,.sh-related-card strong,.hero h1,.article-header h1,.article-head h1){text-wrap:balance;line-break:strict;word-break:normal;overflow-wrap:break-word}
+}

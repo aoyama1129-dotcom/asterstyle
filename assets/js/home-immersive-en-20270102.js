@@ -37,7 +37,7 @@
     requestAnimationFrame(()=>back.focus({preventScroll:true}));
   }
   function makePairLink(story,filmKey){
-    const a=document.createElement("a");a.href=base+story+(story==="story-hagi"?"#watch-read":"");a.className="as-pair-link";a.dataset.asPair=story;if(filmKey)a.dataset.asPairFilm=filmKey;a.textContent="Watch & read";return a
+    const a=document.createElement("a");a.href=base+story+"#watch-read";a.className="as-pair-link quiet-entry";a.dataset.asPair=story;if(filmKey)a.dataset.asPairFilm=filmKey;a.textContent="See more";a.setAttribute("aria-label","Watch and read");return a;
   }
   function installChoices(){
     if(!mobile.matches||document.querySelector(".as-pair-actions"))return;
@@ -45,15 +45,15 @@
     if(hagiLink){hagiLink.dataset.asPair="story-hagi";hagiLink.classList.add("as-explicit-pair")}
     document.querySelectorAll(".editorial-story-grid .editorial-story-card").forEach(card=>{
       const route=routeOf(card.href);if(!route||!pairs[route.slug])return;
+      card.dataset.asPair=route.slug;
       const wrapper=document.createElement("div");wrapper.className="as-story-entry";
       card.replaceWith(wrapper);wrapper.append(card);
       const row=document.createElement("div");row.className="as-pair-actions";
-      const read=document.createElement("a");read.href=route.url;read.className="as-read-link";read.textContent="Read the story";
-      row.append(read,makePairLink(route.slug));wrapper.append(row)
+      row.append(makePairLink(route.slug));wrapper.append(row)
     });
     document.querySelectorAll(".home-film-links").forEach(row=>{
       const a=[...row.querySelectorAll("a[href]")].find(a=>routeOf(a.href)?.slug.startsWith("film-"));const key=a&&routeOf(a.href)?.slug;const pair=filmPairs[key];
-      if(pair){const combined=makePairLink(pair.story,key);combined.classList.add("as-film-pair-link");row.append(combined)}
+      if(pair){const combined=makePairLink(pair.story,key);combined.classList.add("as-film-pair-link");row.classList.add("quiet-film-paired");row.append(combined)}
     })
   }
   installChoices();
@@ -68,7 +68,7 @@
     if(open)return;
     document.dispatchEvent(new Event("shizen:pause-home-inline"));
     open=true;priorFocus=document.activeElement;savedScroll=window.scrollY;stack=[];sheet.hidden=false;resetFilmLayout();if(!keepOpening&&typeof pauseHero==="function")pauseHero();
-    const nodes=[document.querySelector("header#aster-opening-header"),...Array.from(document.querySelector("main.editorial-home").children).filter(n=>n!==hero),document.querySelector("footer.footer")].filter(Boolean);
+    const nodes=[document.querySelector("header#aster-opening-header"),...Array.from(document.querySelector("main.editorial-home").children).filter(n=>n!==hero),document.querySelector("footer.quiet-footer")].filter(Boolean);
     freeze=nodes.map(n=>[n,n.inert]);nodes.forEach(n=>n.inert=true);
     document.body.classList.add("as-sheet-open");
     Object.assign(document.body.style,{position:"fixed",top:-savedScroll+"px",left:"0",right:"0",width:"100%"});
