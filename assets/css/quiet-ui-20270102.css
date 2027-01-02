@@ -104,3 +104,40 @@ html[lang="ja"] .brand-shell .brand-panel-links a .nav-ja{font-weight:400}
 @media(max-width:720px){
  html[lang="ja"] :is(.editorial-story-card h3,.home-lead-copy h2,.sh-related-card strong,.hero h1,.article-header h1,.article-head h1){text-wrap:balance;line-break:strict;word-break:normal;overflow-wrap:break-word}
 }
+
+/* Shared editorial details — 2027-01-02. Related references, not a second navigation. */
+body .quiet-tag-row, #as-sheet-content .as-pane .quiet-tag-row{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ gap:0 16px!important;grid-template-columns:none!important;border:0!important;
+ padding:0!important;margin-block:8px 20px!important;text-align:left!important
+}
+body .quiet-tag-link,body .quiet-tag-row .quiet-tag-link,#as-sheet-content .as-pane .quiet-tag-link{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:auto!important;max-width:100%;min-height:44px!important;margin:0!important;padding:3px 0!important;
+ font-family:inherit!important;font-weight:400!important;font-size:13px!important;line-height:1.55!important;
+ letter-spacing:.01em!important;color:var(--quiet-muted,#656961)!important;background:transparent!important;
+ box-shadow:none!important;border:0!important;border-radius:0!important;text-decoration:none!important;
+ overflow-wrap:anywhere;text-transform:none!important
+}
+body .quiet-tag-link::before,body .quiet-tag-link::after,
+body .quiet-source-link::before,body .quiet-source-link::after,
+body .text-link::after,#as-sheet-content .as-pane .quiet-tag-link::after{content:none!important;display:none!important}
+body .quiet-tag-link:hover,body .quiet-tag-link:focus-visible{color:var(--quiet-ink,#242822)!important;text-decoration:underline!important;text-underline-offset:4px}
+body .quiet-tag-link:focus-visible,body .quiet-source-link:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+body .quiet-source-link,body .text-link{display:inline-flex;align-items:center;min-height:44px;border:0!important;padding:3px 0!important;font-size:13px!important;font-weight:400!important;line-height:1.6!important;letter-spacing:0!important;color:var(--quiet-muted,#656961)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:4px;background:transparent!important;box-shadow:none!important}
+body .source-links .quiet-source-link{margin-right:12px}
+body .about-linkgrid.quiet-tag-row{gap:0 20px!important}
+body .culture-related.quiet-tag-row{margin-bottom:0!important}
+body .record-links.quiet-tag-row{gap:8px 16px!important}
+body .ensou-context-links.quiet-tag-row{margin:0 0 16px!important}
+body .ensou-facts{background:transparent;border-top:1px solid #dedfd9;border-bottom:1px solid #dedfd9}
+body .ensou-fact{border:0;padding-left:0}
+body .ensou-fact-label{font-family:inherit;font-weight:400;letter-spacing:0;font-size:12px;color:var(--quiet-muted,#656961);text-transform:none}
+body .ensou-fact-value{font-family:inherit;font-size:14px;line-height:1.65;color:var(--quiet-ink,#242822)}
+body .film-archive-label{font-family:inherit;font-weight:400;text-transform:none;letter-spacing:.01em}
+body .eyebrow{font-weight:400;letter-spacing:.025em;text-transform:none}
+body .ensou-kicker{letter-spacing:.025em}
+body .ensou-kicker-primary{text-transform:none}
+@media(max-width:720px){body .quiet-tag-row{gap:0 15px!important}body .ensou-facts-inner{gap:18px 16px}body .ensou-fact-value{font-size:13px}}
+
+body .quiet-inline-link{display:inline!important;font:inherit!important;line-height:inherit!important;color:inherit!important;border:0!important;padding:0!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}body .quiet-inline-link::after{content:none!important}
